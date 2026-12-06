@@ -27,6 +27,7 @@ import { convertMdx, extractSlug } from "./convert-mdx";
 import { buildQiitaPayload } from "./build-frontmatter";
 import { postToQiita, type PostQiitaInput } from "./post-qiita";
 import { writeBackId } from "./write-back-id";
+import { applyCrosspostImage } from "./thumbnail-embed";
 
 async function main(): Promise<void> {
   // Early exit if the required token is missing.
@@ -66,7 +67,11 @@ async function main(): Promise<void> {
 
     const { frontmatter, body } = convertMdx(raw, mdxPath);
     const slug = extractSlug(mdxPath);
-    const qiitaPayload = buildQiitaPayload(frontmatter, body, slug);
+    const qiitaPayload = buildQiitaPayload(
+      frontmatter,
+      applyCrosspostImage("qiita", body, slug, frontmatter),
+      slug
+    );
 
     const input: PostQiitaInput = {
       slug,

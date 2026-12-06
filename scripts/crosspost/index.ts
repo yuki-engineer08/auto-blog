@@ -2,6 +2,7 @@ import * as fs from "fs";
 import * as path from "path";
 import { detectChanges } from "./detect-changes";
 import { convertMdx, extractSlug } from "./convert-mdx";
+import { applyCrosspostImage } from "./thumbnail-embed";
 import { buildQiitaPayload, buildZennMarkdown } from "./build-frontmatter";
 
 interface CrosspostResult {
@@ -49,8 +50,15 @@ function main(): void {
     const { frontmatter, body } = convertMdx(raw, mdxPath);
     const slug = extractSlug(mdxPath);
 
-    const qiitaPayload = buildQiitaPayload(frontmatter, body, slug);
-    const zennMarkdown = buildZennMarkdown(frontmatter, body);
+    const qiitaPayload = buildQiitaPayload(
+      frontmatter,
+      applyCrosspostImage("qiita", body, slug, frontmatter),
+      slug
+    );
+    const zennMarkdown = buildZennMarkdown(
+      frontmatter,
+      applyCrosspostImage("zenn", body, slug, frontmatter)
+    );
 
     results.push({
       mdxPath,

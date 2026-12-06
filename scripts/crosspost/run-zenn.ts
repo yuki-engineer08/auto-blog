@@ -24,6 +24,7 @@ import { detectChanges } from "./detect-changes";
 import { convertMdx, extractSlug } from "./convert-mdx";
 import { buildZennMarkdown } from "./build-frontmatter";
 import { pushToZenn, type ZennArticle } from "./push-zenn";
+import { applyCrosspostImage } from "./thumbnail-embed";
 
 async function main(): Promise<void> {
   // Early exit if the required env vars are missing.
@@ -71,7 +72,10 @@ async function main(): Promise<void> {
 
     const { frontmatter, body } = convertMdx(raw, mdxPath);
     const slug = extractSlug(mdxPath);
-    const markdown = buildZennMarkdown(frontmatter, body);
+    const markdown = buildZennMarkdown(
+      frontmatter,
+      applyCrosspostImage("zenn", body, slug, frontmatter)
+    );
 
     articles.push({ slug, markdown });
     console.log(`  Converted: ${slug}`);

@@ -46,6 +46,28 @@ export function removeMdxComponents(body: string): string {
 }
 
 /**
+ * Matches fenced code blocks (``` / ~~~) and inline code spans (`...`).
+ * Image syntax inside these is example text, not a real image, so image
+ * rewriting and mapping must skip it.
+ */
+const CODE_REGION = /(^|\n)(```|~~~)[^\n]*\n[\s\S]*?\n\2[^\n]*(?=\n|$)|(`+)[^`\n][\s\S]*?\3/g;
+
+/**
+ * Applies `transform` only to the parts of `body` that are outside code
+ * blocks / inline code; code regions are kept byte-for-byte.
+ */
+export function mapOutsideCode(body: string, transform: (text: string) => string): string {
+  let out = "";
+  let last = 0;
+  for (const m of body.matchAll(CODE_REGION)) {
+    const start = m.index ?? 0;
+    out += transform(body.slice(last, start)) + m[0];
+    last = start + m[0].length;
+  }
+  return out + transform(body.slice(last));
+}
+
+/**
  * Builds a mapping from relative image paths (e.g. "./thumbnail.png") to
  * absolute CloudFront URLs (e.g. "https://DOMAIN/static/thumbnail-a61d6e.png")
  * by reading Velite's build output (.velite/posts.json).
@@ -54,7 +76,7 @@ export function removeMdxComponents(body: string): string {
  * The compiled `content` field in posts.json already contains the resolved paths,
  * so we extract them in order and match them positionally with the raw MDX references.
  *
- * Falls back to an empty mapping (causing convertImagePaths to use the slug-based URL)
+ * Falls back to an empty mapping (causing convertImagePaths to warn and drop the image link)
  * if .velite/posts.json is absent or the article cannot be found.
  */
 export function buildImageMapping(
@@ -75,7 +97,7 @@ export function buildImageMapping(
     const baseUrl = SITE_BASE_URL.replace(/\/$/, "");
 
     // Extract relative paths from raw MDX in document order
-    const relativePaths = [...rawBody.matchAll(/!\[[^\]]*\]\((\.\/[^)]+)\)/g)].map(
+    const relativePaths = [...rawBody.replace(CODE_REGION, "").matchAll(/!\[[^\]]*\]\((\.\/[^)]+)\)/g)].map(
       (m) => m[1]
     );
     // Extract resolved /static/ paths from the compiled content in document order
@@ -93,10 +115,13 @@ export function buildImageMapping(
 }
 
 /**
- * Converts relative image paths to absolute CloudFront URLs.
- * Uses the Velite-derived imageMapping when available; falls back to the
- * slug-based path (e.g. /blog/{slug}/filename.png) when a mapping entry
- * is missing.
+ * Converts relative image paths to absolute CloudFront URLs using the
+ * Velite-derived imageMapping.
+ *
+ * When a mapping entry is missing, the image is NOT turned into a
+ * /blog/{slug}/{file} URL (that path does not exist on CloudFront and returns
+ * 403). Instead a warning is printed and only the alt text is left in place
+ * (no image link).
  *
  * @param body         - Markdown body text
  * @param slug         - Article slug (e.g. "2025-01-01-example")
@@ -107,20 +132,22 @@ export function convertImagePaths(
   slug: string,
   imageMapping: Record<string, string> = {}
 ): string {
-  const baseUrl = SITE_BASE_URL.replace(/\/$/, "");
-
-  return body.replace(
+  // Skip code blocks / inline code so documented examples like `![alt](./x.png)` stay intact
+  return mapOutsideCode(body, (text) => text.replace(
     /!\[([^\]]*)\]\((\.\/[^)]+)\)/g,
     (_match, alt, relPath) => {
       // relPath includes the "./" prefix (e.g. "./thumbnail.png")
       // imageMapping keys also use the "./" prefix, so look up directly.
-      // Fallback strips "./" for the slug-based URL.
-      const resolved =
-        imageMapping[relPath] ??
-        `${baseUrl}/blog/${slug}/${relPath.replace(/^\.\//, "")}`;
+      const resolved = imageMapping[relPath];
+      if (!resolved) {
+        console.warn(
+          `[crosspost] ${slug}: could not resolve image "${relPath}" from .velite/posts.json; dropping the image link (alt text only)`
+        );
+        return alt;
+      }
       return `![${alt}](${resolved})`;
     }
-  );
+  ));
 }
 
 /**
