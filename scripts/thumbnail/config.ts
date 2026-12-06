@@ -23,6 +23,8 @@ export interface StyleRule {
 export type CrosspostImageMode = "none" | "embed-top";
 
 export interface ThumbnailConfig {
+  /** 機能全体の ON/OFF。false の間は CLI が Gemini を一切呼ばず何もせず終了する（未指定は true 扱い） */
+  enabled?: boolean;
   defaultPreset: string;
   /** 1回の実行で生成する枚数の上限 */
   maxGenerationsPerRun: number;
@@ -52,4 +54,9 @@ export function loadConfig(configPath: string = DEFAULT_CONFIG_PATH): ThumbnailC
     throw new Error("maxGenerationsPerRun must be a non-negative number");
   }
   return config;
+}
+
+/** サムネ生成機能が有効か。`enabled` が false のときだけ無効（未指定は有効） */
+export function isThumbnailEnabled(config: Pick<ThumbnailConfig, "enabled">): boolean {
+  return config.enabled !== false;
 }

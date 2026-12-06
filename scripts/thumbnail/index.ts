@@ -4,11 +4,12 @@
  * Usage:
  *   npm run thumbnail -- <slug> [<slug> ...] [--force] [--style <preset>]
  *
+ * 機能の ON/OFF は thumbnail.config.json の `enabled`（false の間は何もせず終了コード0）。
  * 環境変数: GEMINI_API_KEY（必須だが未設定でも終了コード0でサムネなし続行）、GEMINI_IMAGE_MODEL（任意）
  * 終了コード: 入力ミス（存在しない slug 等）は 1、Gemini 起因の失敗のみなら 0。
  */
 import * as path from "path";
-import { loadConfig } from "./config";
+import { isThumbnailEnabled, loadConfig } from "./config";
 import { composeThumbnail } from "./compose";
 import {
   createGeminiGenerator,
@@ -31,6 +32,13 @@ async function main(): Promise<void> {
     },
   };
 
+  const config = loadConfig();
+  // 機能が OFF のときは Gemini を呼ばず（課金なし）、何も変更せず正常終了する
+  if (!isThumbnailEnabled(config)) {
+    log.info("サムネイル自動生成は無効です（scripts/thumbnail/thumbnail.config.json の enabled が false）。何もせず終了します。");
+    return;
+  }
+
   const { slugs, force, preset } = parseArgs(process.argv.slice(2));
   const modelId = resolveModelId();
   log.info(`Gemini model: ${modelId}`);
@@ -40,7 +48,7 @@ async function main(): Promise<void> {
     force,
     preset,
     contentDir: path.join(process.cwd(), "content", "blog"),
-    config: loadConfig(),
+    config,
     generate: apiKey ? createGeminiGenerator({ apiKey, model: modelId }) : null,
     compose: composeThumbnail,
     modelId,

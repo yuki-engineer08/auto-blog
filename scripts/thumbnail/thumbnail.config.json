@@ -1,4 +1,5 @@
 {
+  "enabled": false,
   "defaultPreset": "warm-illustration",
   "maxGenerationsPerRun": 3,
   "presets": {
