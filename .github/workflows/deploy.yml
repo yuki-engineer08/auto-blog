@@ -4,6 +4,8 @@ on:
   push:
     branches:
       - main
+  # サムネ生成ワークフローから（GITHUB_TOKEN の push は他ワークフローを起動しないため）明示的に起動する
+  workflow_dispatch:
 
 # OIDCでIAMロールを引き受けるために必要な権限。
 # 静的なAccess Key/Secret Keyは使用しない。

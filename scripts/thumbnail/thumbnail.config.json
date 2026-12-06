@@ -1,0 +1,28 @@
+{
+  "defaultPreset": "warm-illustration",
+  "maxGenerationsPerRun": 3,
+  "presets": {
+    "warm-illustration": {
+      "label": "温かみのあるイラスト調",
+      "prompt": "A warm, gentle hand-drawn illustration with soft watercolor textures, rounded shapes and a cozy, friendly atmosphere. Soft pastel and earthy colors."
+    },
+    "clean-diagram": {
+      "label": "シンプルでクリーンな図案調",
+      "prompt": "A simple, clean, modern flat design with geometric shapes, abstract diagram-like motifs (nodes, lines, blocks) and a restrained cool color palette on a minimal background."
+    }
+  },
+  "rules": [
+    {
+      "preset": "warm-illustration",
+      "anyTags": ["career", "blog", "diary", "essay", "caregiver", "介護"]
+    },
+    {
+      "preset": "clean-diagram",
+      "anyTags": ["aws", "terraform", "ci-cd", "deploy", "nextjs", "react", "typescript", "css", "tailwind", "velite", "mdx", "unity", "vrchat", "ai", "claude-code"]
+    }
+  ],
+  "crosspost": {
+    "qiita": { "image": "none" },
+    "zenn": { "image": "none" }
+  }
+}

@@ -56,3 +56,6 @@ infra/*.tfplan*
 
 # playwright mcp
 /.playwright-mcp/
+
+# thumbnail samples
+/.thumbnail-samples/

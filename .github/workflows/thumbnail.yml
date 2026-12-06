@@ -1,0 +1,64 @@
+name: Generate Thumbnail
+
+# 手動実行のみ（push 等の自動トリガーは意図的に持たない: Gemini は有料 API のため）
+on:
+  workflow_dispatch:
+    inputs:
+      slugs:
+        description: '対象記事の slug（スペース区切りで複数可。例: 2026-12-01-example）'
+        required: true
+        type: string
+      force:
+        description: '生成済み・設定済みでも再生成する'
+        required: false
+        type: boolean
+        default: false
+
+jobs:
+  thumbnail:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write  # 生成物のコミット・push に必要
+      actions: write   # push 後にデプロイワークフローを起動するために必要
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate thumbnails
+        run: |
+          ARGS=""
+          if [ "$FORCE" = "true" ]; then ARGS="--force"; fi
+          # shellcheck disable=SC2086  # slug はスペース区切りで複数渡すため意図的に分割する
+          npm run thumbnail -- $SLUGS $ARGS
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          # 入力値はシェルに直接展開せず環境変数経由で渡す（コマンドインジェクション対策）
+          SLUGS: ${{ inputs.slugs }}
+          FORCE: ${{ inputs.force }}
+
+      - name: Commit and push generated thumbnails
+        run: |
+          git add content/blog
+          if git diff --cached --quiet; then
+            echo "No thumbnail changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # [skip ci] は付けない: 通常のデプロイ（push トリガー）を走らせるため
+          git commit -m "feat: generate thumbnails for ${SLUGS}"
+          git push
+          # GITHUB_TOKEN による push は他ワークフローを自動起動しないため、デプロイを明示的に起動する
+          gh workflow run deploy.yml --ref "${GITHUB_REF_NAME}"
+        env:
+          SLUGS: ${{ inputs.slugs }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

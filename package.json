@@ -10,9 +10,13 @@
     "crosspost:check": "tsx scripts/crosspost/index.ts",
     "crosspost:qiita": "tsx scripts/crosspost/run-qiita.ts",
     "crosspost:zenn": "tsx scripts/crosspost/run-zenn.ts",
-    "crosspost:dry-run": "tsx scripts/crosspost/dry-run.ts"
+    "crosspost:dry-run": "tsx scripts/crosspost/dry-run.ts",
+    "thumbnail": "tsx scripts/thumbnail/index.ts",
+    "thumbnail:samples": "tsx scripts/thumbnail/samples-cli.ts",
+    "test": "node scripts/run-tests.mjs"
   },
   "dependencies": {
+    "@google/genai": "^3.7.0",
     "@mdx-js/react": "^3.1.1",
     "mermaid": "^11.15.0",
     "next": "16.2.9",
@@ -21,6 +25,8 @@
     "rehype-autolink-headings": "^7.1.0",
     "rehype-pretty-code": "^0.14.3",
     "rehype-slug": "^6.0.0",
+    "satori": "^0.64.3",
+    "sharp": "^0.35.6",
     "shiki": "^4.2.0",
     "unist-util-visit": "^5.1.0",
     "velite": "^0.4.0"

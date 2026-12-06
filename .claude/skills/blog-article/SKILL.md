@@ -53,6 +53,25 @@ description: このプロジェクトのブログ記事（MDX）を新規作成�
   - 1記事1フォルダの構成上、ファイル名は「その記事フォルダ内で分かれば十分」であり、タイトルを反映する必要はない。
 - サムネイルはSNSシェア時の `og:image` としても使われるため、内容が記事の趣旨を表す画像を選ぶ。
 
+## サムネイル自動生成（運営者が画像を用意していない場合）
+
+frontmatter を確定した後、運営者がサムネイル画像を用意していない記事では、Gemini でサムネイルを自動生成する（背景画像を Gemini で生成し、記事タイトルは自前のコードで合成する。1200x630）。
+
+```bash
+npm run thumbnail -- {YYYY-MM-DD-slug}              # 1記事（複数 slug はスペース区切り）
+npm run thumbnail -- {slug} --force                 # 明示的に再生成する
+npm run thumbnail -- {slug} --style clean-diagram   # 画風プリセットを個別指定（warm-illustration / clean-diagram）
+```
+
+- 事前に環境変数 `GEMINI_API_KEY` が必要（有料 API。コード・ログ・コミットに書かない）。モデルは既定 `gemini-nano-banana-2.1`、`GEMINI_IMAGE_MODEL` で上書き可。
+- 成功すると記事フォルダに `thumbnail.png` が保存され、frontmatter に `thumbnail: ./thumbnail.png` が追記される（他の行・本文は変更されない）。
+- キャッシュ: `thumbnail` が既に設定されている記事（手動で用意した画像を含む）は Gemini を呼ばずスキップされる。`thumbnail.png` だけ存在して frontmatter 未設定の場合は frontmatter への書き込みのみ行う。再生成は `--force` を付けたときだけ。
+- 1回の実行で生成する枚数には上限がある（`scripts/thumbnail/thumbnail.config.json` の `maxGenerationsPerRun`）。超過分は生成されず警告とサマリに出る。画風の条件ルール・クロスポスト先の画像設定も同ファイルで変更する。
+- API エラー時は間隔を空けて最大3回リトライし、それでも失敗した場合やキー未設定の場合（キー未設定時はリトライしない）は、サムネなしで警告を出して終了コード0で終わる。**サムネなしのまま記事の公開作業を進めてよい**（後から再実行すれば生成できる）。
+- 目視確認用に Gemini を呼ばないサンプル出力もある: `npm run thumbnail:samples`（`.thumbnail-samples/` に出力。git 管理外）。
+- GitHub Actions の「Generate Thumbnail」ワークフロー（手動実行のみ）からも同じ処理を実行でき、生成物があればコミット・デプロイまで行う。
+- 生成したサムネがクロスポスト先（Qiita / Zenn）の本文に載るかは `thumbnail.config.json` の `crosspost` 設定（`none` 既定 / `embed-top`）で決まる。
+
 ## 執筆スタイル
 
 - 見出しは `##`（h2）・`###`（h3）を使う。h2/h3は目次（TOC）に自動で拾われるため、見出し構成がそのまま記事の章立てになる。h1（`#`）は使わない（タイトルはfrontmatterの`title`が担う）。
@@ -158,6 +177,7 @@ Zennは新規アカウントへの投稿速度に明示的なレート制限が�
 - [ ] frontmatterの必須項目（`title`, `description`, `date`, `tags`, `published`）がすべて設定されている
 - [ ] `npm run dev` で記事が正しく表示される（見出し・画像・コードブロック・目次を含む）
 - [ ] 本文中の画像にすべて alt テキストがある
+- [ ] 運営者がサムネイルを用意していない場合、`npm run thumbnail -- {slug}` を実行した（失敗してサムネなしになった場合は、その旨を把握した上で進める）
 - [ ] Mermaid図を使った場合、`npm run dev` で図が正しく描画されている（構文エラー時はエラー表示になる）
 - [ ] タグが既存タグの命名規則に沿っている（不要な重複タグを作っていない）
 - [ ] 公開する場合は `published: true` になっている（下書きのまま残す場合は `false` を維持）
