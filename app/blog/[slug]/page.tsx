@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { MdxContent } from "@/components/mdx-content";
 import { PostPager } from "@/components/post-pager";
+import { RelatedPosts } from "@/components/related-posts";
 import { ScrollToTopButton } from "@/components/scroll-to-top-button";
 import { StickyToc } from "@/components/sticky-toc";
 import { TableOfContents } from "@/components/table-of-contents";
@@ -13,6 +14,7 @@ import {
   getPostBySlug,
   getPublishedPosts,
 } from "@/lib/posts";
+import { getRelatedPosts } from "@/lib/related";
 import { defaultOgImage, siteUrl } from "@/lib/site";
 
 type Props = {
@@ -67,6 +69,7 @@ export default async function BlogPostPage({ params }: Props) {
   }
 
   const adjacent = getAdjacentPosts(post.slug);
+  const related = getRelatedPosts(post);
 
   return (
     <div className="relative mx-auto w-full max-w-2xl">
@@ -109,6 +112,7 @@ export default async function BlogPostPage({ params }: Props) {
       <div className="mt-10 flex justify-center sm:justify-end">
         <ScrollToTopButton />
       </div>
+      <RelatedPosts posts={related} />
       <PostPager adjacent={adjacent} />
     </article>
     </div>

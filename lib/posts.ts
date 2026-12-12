@@ -99,22 +99,25 @@ export type AdjacentPosts = {
 };
 
 /**
- * 日付の新しい順に並べた公開記事一覧の中で、指定スラッグの記事の前後に位置する
- * 公開記事を返す。`published: false` の記事は `getPublishedPosts` の時点で
- * 既に除外されているため、前後の判定にも含まれない。
+ * シリーズもの（frontmatterの `series` が同じ記事）の中で、指定スラッグの記事の前後に
+ * 位置する公開記事を返す。`series` を付けていない記事は、前後なし（両方 undefined）。
  *
- * 並びは新しい順なので、配列上で1つ前（index - 1）の記事が日付的には新しい記事
+ * 並びは日付の新しい順なので、配列上で1つ前（index - 1）の記事が日付的には新しい記事
  * （`next`）、1つ後（index + 1）の記事が日付的には古い記事（`previous`）となる。
- * 対象記事が見つからない、または公開記事が1件のみの場合は両方 undefined を返す。
  */
 export function getAdjacentPosts(slug: string): AdjacentPosts {
-  const allPosts = getPublishedPosts();
-  const index = allPosts.findIndex((post) => post.slug === slug);
+  const current = getPostBySlug(slug);
+  if (!current?.series) return {};
+
+  const seriesPosts = getPublishedPosts().filter(
+    (post) => post.series === current.series,
+  );
+  const index = seriesPosts.findIndex((post) => post.slug === slug);
   if (index === -1) return {};
 
   return {
-    previous: allPosts[index + 1],
-    next: allPosts[index - 1],
+    previous: seriesPosts[index + 1],
+    next: seriesPosts[index - 1],
   };
 }
 
