@@ -29,7 +29,7 @@ export default function TagsPage() {
 
   return (
     <main className="mx-auto w-full max-w-2xl px-4 py-12">
-      <p className="font-mono text-xs tracking-widest text-signal">tags/</p>
+      <p className="font-mono text-xs tracking-widest text-signal">タグ</p>
       <h1 className="mt-2 text-3xl font-black tracking-tight text-ink">
         タグ一覧
       </h1>
@@ -41,7 +41,7 @@ export default function TagsPage() {
               className="group flex items-baseline justify-between gap-4 py-3 transition hover:text-signal"
             >
               <span className="tracking-wide text-ink group-hover:text-signal">
-                [{tag}]
+                #{tag}
               </span>
               <span className="h-px flex-1 bg-line" aria-hidden="true" />
               <span className="shrink-0 text-ink-dim">{count} 件</span>

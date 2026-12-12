@@ -34,16 +34,16 @@ export function Pagination({
           href={getHref(currentPage - 1)}
           className="tracking-wide text-ink transition hover:text-signal"
         >
-          ← prev
+          ← 前のページ
         </Link>
       ) : (
         <span aria-disabled="true" className="tracking-wide text-line">
-          ← prev
+          ← 前のページ
         </span>
       )}
 
       <span className="tracking-widest text-ink-dim">
-        page {currentPage} / {totalPages}
+        {currentPage} / {totalPages} ページ
       </span>
 
       {hasNext ? (
@@ -51,11 +51,11 @@ export function Pagination({
           href={getHref(currentPage + 1)}
           className="tracking-wide text-ink transition hover:text-signal"
         >
-          next →
+          次のページ →
         </Link>
       ) : (
         <span aria-disabled="true" className="tracking-wide text-line">
-          next →
+          次のページ →
         </span>
       )}
     </nav>

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { MdxContent } from "@/components/mdx-content";
 import { PostPager } from "@/components/post-pager";
 import { ScrollToTopButton } from "@/components/scroll-to-top-button";
+import { StickyToc } from "@/components/sticky-toc";
 import { TableOfContents } from "@/components/table-of-contents";
 import { TagLink } from "@/components/tag-link";
 import { ZoomableImage } from "@/components/zoomable-image";
@@ -68,7 +69,9 @@ export default async function BlogPostPage({ params }: Props) {
   const adjacent = getAdjacentPosts(post.slug);
 
   return (
-    <article className="mx-auto w-full max-w-2xl px-4 py-12">
+    <div className="relative mx-auto w-full max-w-2xl">
+    <StickyToc toc={post.toc} />
+    <article className="w-full px-4 py-12">
       <header className="mb-10 border-b border-line pb-8">
         {post.thumbnail && (
           <ZoomableImage
@@ -108,5 +111,6 @@ export default async function BlogPostPage({ params }: Props) {
       </div>
       <PostPager adjacent={adjacent} />
     </article>
+    </div>
   );
 }

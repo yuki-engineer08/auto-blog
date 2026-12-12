@@ -29,7 +29,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { tag, page } = await params;
-  const title = `[${tag}] の記事一覧 ${page}ページ目 | journal`;
+  const title = `タグ「${tag}」の記事一覧 ${page}ページ目 | journal`;
   const description = `タグ「${tag}」が付与された記事の一覧。`;
   const url = `${siteUrl}/tags/${tag}/page/${page}`;
 
@@ -75,10 +75,10 @@ export default async function TagPaginatedPage({ params }: Props) {
   return (
     <main className="mx-auto w-full max-w-2xl px-4 py-12">
       <p className="font-mono text-xs tracking-widest text-signal">
-        tags/{tag}
+        タグ
       </p>
       <h1 className="mt-2 text-3xl font-black tracking-tight text-ink">
-        [{tag}]
+        #{tag}
       </h1>
       <PostList posts={pagePosts} />
       <Pagination

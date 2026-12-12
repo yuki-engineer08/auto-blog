@@ -6,7 +6,7 @@ type TagLinkProps = {
 };
 
 /**
- * タグをCLIのフラグ風（`[tag]`）に表示するリンク。
+ * タグをハッシュタグ風（`#tag`）に表示するリンク。
  */
 export function TagLink({ tag, className = "" }: TagLinkProps) {
   return (
@@ -14,7 +14,7 @@ export function TagLink({ tag, className = "" }: TagLinkProps) {
       href={`/tags/${tag}`}
       className={`font-mono tracking-wide text-signal transition hover:text-flag ${className}`}
     >
-      [{tag}]
+      #{tag}
     </Link>
   );
 }

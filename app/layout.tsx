@@ -41,33 +41,33 @@ export default function RootLayout({
         <header className="border-b border-line">
           <Link
             href="/"
-            aria-label="journal/ 記事一覧トップへ戻る"
+            aria-label="journal 記事一覧トップへ戻る"
             className="block border-b border-line"
           >
             <img
               src="/images/header.jpg"
-              alt="journal のバナー画像: CAREGIVER × ENGINEER — Blending Human Compassion with Technological Innovation"
-              className="h-24 w-full object-cover sm:h-32 md:h-40"
+              alt="journalのバナー画像: CAREGIVER × ENGINEER — Blending Human Compassion with Technological Innovation"
+              className="h-24 w-full object-cover sm:h-32 md:h-40 2xl:h-[11vw] 2xl:max-h-72"
             />
           </Link>
-          <div className="mx-auto flex w-full max-w-2xl items-baseline justify-between px-4 py-5">
+          <div className="mx-auto flex w-full max-w-6xl items-baseline justify-between px-4 py-5">
             <Link
               href="/"
               className="font-mono text-sm font-medium tracking-tight text-ink"
             >
-              journal<span className="text-signal">/</span>
+              journal
             </Link>
             <Link
               href="/tags"
               className="font-mono text-xs tracking-widest text-ink-dim transition hover:text-signal"
             >
-              tags/
+              タグ一覧
             </Link>
           </div>
         </header>
         {children}
         <footer className="mt-auto border-t border-line">
-          <div className="mx-auto w-full max-w-2xl px-4 py-10">
+          <div className="mx-auto w-full max-w-6xl px-4 py-10">
             <div className="flex items-start gap-4">
               <img
                 src={siteProfile.avatar}
@@ -77,7 +77,6 @@ export default function RootLayout({
               <div className="min-w-0">
                 <p className="font-mono text-sm font-medium text-ink">
                   {siteProfile.name}
-                  <span className="text-signal">/</span>
                 </p>
                 <p className="mt-1.5 text-sm leading-relaxed text-ink-dim">
                   {siteProfile.bio}
@@ -103,9 +102,6 @@ export default function RootLayout({
                 </ul>
               </div>
             </div>
-            <p className="mt-8 font-mono text-xs tracking-wide text-ink-dim">
-              EOF
-            </p>
           </div>
         </footer>
       </body>

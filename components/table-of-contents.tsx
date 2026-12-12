@@ -42,9 +42,9 @@ export function TableOfContents({ toc }: TableOfContentsProps) {
   return (
     <nav
       aria-label="目次"
-      className="mb-10 rounded-md border border-line bg-paper px-5 py-4 font-mono text-sm"
+      className="mb-10 rounded-md border border-line bg-paper px-5 py-4 font-mono text-sm xl:hidden"
     >
-      <p className="mb-3 text-xs tracking-widest text-ink-dim">// TABLE OF CONTENTS</p>
+      <p className="mb-3 text-xs tracking-widest text-ink-dim">目次</p>
       <TocList items={toc} depth={0} />
     </nav>
   );

@@ -30,7 +30,7 @@ export function RelatedPostCard({ slug }: RelatedPostCardProps) {
             aria-hidden="true"
             className="flex h-20 w-20 items-center justify-center rounded-sm border border-dashed border-line font-mono text-[0.6rem] text-ink-dim sm:h-24 sm:w-24"
           >
-            no img
+            画像なし
           </div>
         )}
       </div>

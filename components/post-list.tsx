@@ -22,11 +22,13 @@ type PostListItem = {
 
 type PostListProps = {
   posts: PostListItem[];
+  /** 一覧の上の余白など、外側のクラス。省略時は `mt-10` */
+  className?: string;
 };
 
-export function PostList({ posts }: PostListProps) {
+export function PostList({ posts, className = "mt-10" }: PostListProps) {
   return (
-    <ul className="mt-10 divide-y divide-line">
+    <ul className={`${className} divide-y divide-line`}>
       {posts.map((post) => (
         <li key={post.slug} className="py-6 first:pt-0">
           <Link
@@ -41,7 +43,7 @@ export function PostList({ posts }: PostListProps) {
                 {post.tags.length > 0 && (
                   <span className="flex flex-wrap gap-x-2 tracking-wide">
                     {post.tags.map((tag) => (
-                      <span key={tag}>[{tag}]</span>
+                      <span key={tag}>#{tag}</span>
                     ))}
                   </span>
                 )}
@@ -63,7 +65,7 @@ export function PostList({ posts }: PostListProps) {
                   aria-hidden="true"
                   className="flex h-16 w-16 items-center justify-center rounded-sm border border-dashed border-line font-mono text-[0.6rem] text-ink-dim sm:h-20 sm:w-20"
                 >
-                  no img
+                  画像なし
                 </div>
               )}
             </div>

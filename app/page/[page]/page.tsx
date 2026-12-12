@@ -8,6 +8,7 @@ import {
 import { PostList } from "@/components/post-list";
 import { Pagination } from "@/components/pagination";
 import { SearchBox } from "@/components/search-box";
+import { CategoryNav } from "@/components/category-nav";
 import { defaultOgImage, siteUrl } from "@/lib/site";
 
 type Props = {
@@ -68,7 +69,7 @@ export default async function PaginatedHome({ params }: Props) {
 
   return (
     <main className="mx-auto w-full max-w-2xl px-4 py-12">
-      <p className="font-mono text-xs tracking-widest text-signal">index/</p>
+      <p className="font-mono text-xs tracking-widest text-signal">トップページ</p>
       <h1 className="mt-2 text-3xl font-black tracking-tight text-ink">
         記事一覧
       </h1>
@@ -76,7 +77,8 @@ export default async function PaginatedHome({ params }: Props) {
         searchIndex={searchIndex}
         defaultView={
           <>
-            <PostList posts={pagePosts} />
+            <CategoryNav />
+            <PostList posts={pagePosts} className="mt-6" />
             <Pagination currentPage={currentPage} totalPages={totalPages} />
           </>
         }
