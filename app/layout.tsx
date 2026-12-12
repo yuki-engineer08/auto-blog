@@ -33,12 +33,9 @@ export default function RootLayout({
       lang="ja"
       className={`${zenKaku.variable} ${plexMono.variable} h-full antialiased`}
     >
-      <Script
-        src={`https://www.googletagmanager.com/gtag/js?id=${ga4MeasurementId}`}
-        strategy="afterInteractive"
-      />
+      {/* ローカル確認（localhost 等）のアクセスをGA4に混ぜないため、公開ドメインのときだけ読み込む */}
       <Script id="ga4-init" strategy="afterInteractive">
-        {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${ga4MeasurementId}');`}
+        {`(function(){var h=location.hostname;if(h==='localhost'||h==='127.0.0.1'||h==='[::1]'||h==='::1'||h.slice(-6)==='.local')return;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=${ga4MeasurementId}';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${ga4MeasurementId}');})();`}
       </Script>
       <body className="flex min-h-full flex-col bg-paper text-ink">
         <header className="border-b border-line">
