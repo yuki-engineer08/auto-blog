@@ -14,7 +14,7 @@ export function ScrollToTopButton() {
     <button
       type="button"
       onClick={handleClick}
-      className="inline-flex w-full items-center justify-center gap-2 rounded-md border border-line bg-paper px-5 py-3 font-mono text-sm text-ink-dim transition hover:text-signal sm:w-auto"
+      className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full border border-line px-6 py-2 text-sm font-bold text-ink transition hover:border-signal hover:text-signal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
     >
       <span aria-hidden="true">↑</span>
       ページ先頭に戻る
