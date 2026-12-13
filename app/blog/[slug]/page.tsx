@@ -4,6 +4,7 @@ import { MdxContent } from "@/components/mdx-content";
 import { PostPager } from "@/components/post-pager";
 import { RelatedPosts } from "@/components/related-posts";
 import { ScrollToTopButton } from "@/components/scroll-to-top-button";
+import { ShareMenu } from "@/components/share-menu";
 import { StickyToc } from "@/components/sticky-toc";
 import { TableOfContents } from "@/components/table-of-contents";
 import { TagLink } from "@/components/tag-link";
@@ -109,7 +110,8 @@ export default async function BlogPostPage({ params }: Props) {
       <div className="prose prose-ledger max-w-none">
         <MdxContent code={post.content} />
       </div>
-      <div className="mt-10 flex justify-center sm:justify-end">
+      <div className="mt-10 flex flex-wrap items-center justify-center gap-3 sm:justify-between">
+        <ShareMenu title={post.title} url={`${siteUrl}/blog/${post.slug}`} />
         <ScrollToTopButton />
       </div>
       <RelatedPosts posts={related} />
