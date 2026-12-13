@@ -3,6 +3,7 @@ import rehypeSlug from "rehype-slug";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import rehypePrettyCode from "rehype-pretty-code";
 import { remarkMermaid } from "./lib/remark-mermaid";
+import { remarkLinkCard } from "./lib/remark-link-card";
 
 /**
  * 本文の平文テキストを取り出すスキーマ（クライアント側の検索インデックス用）。
@@ -82,6 +83,6 @@ export default defineConfig({
         },
       ],
     ],
-    remarkPlugins: [remarkMermaid],
+    remarkPlugins: [remarkMermaid, remarkLinkCard],
   },
 });
