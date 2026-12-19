@@ -105,3 +105,34 @@ body {
   font-size: 0.875rem;
   line-height: 1.75;
 }
+
+/* 用語メモ（lib/remark-term-note.ts が付ける）。薄いグレーの背景と枠線のボックス */
+.prose-ledger blockquote.term-note {
+  margin: 2rem 0;
+  padding: 1rem 1.25rem;
+  background-color: #eceee9;
+  border: 1px solid var(--color-line);
+  border-radius: 0.375rem;
+  font-style: normal;
+  font-weight: normal;
+  quotes: none;
+  color: var(--color-ink);
+}
+
+.prose-ledger blockquote.term-note p::before,
+.prose-ledger blockquote.term-note p::after {
+  content: none;
+}
+
+.prose-ledger blockquote.term-note > :first-child {
+  margin-top: 0;
+}
+
+.prose-ledger blockquote.term-note > :last-child,
+.prose-ledger blockquote.term-note ul {
+  margin-bottom: 0;
+}
+
+.prose-ledger blockquote.term-note {
+  --tw-prose-bullets: var(--color-ink-dim);
+}
