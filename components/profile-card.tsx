@@ -1,3 +1,4 @@
+import { ResponsiveImage } from "@/components/responsive-image";
 import { siteProfile, socialLinks } from "@/lib/site";
 
 /**
@@ -7,8 +8,9 @@ import { siteProfile, socialLinks } from "@/lib/site";
 export function ProfileCard() {
   return (
     <section aria-label="プロフィール" className="border border-line p-5">
-      <img
+      <ResponsiveImage
         src={siteProfile.avatar}
+        sizes="80px"
         alt={`${siteProfile.name} のプロフィールアイコン`}
         className="h-20 w-20 rounded-full border border-line object-cover"
       />

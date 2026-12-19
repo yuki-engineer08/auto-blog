@@ -2,10 +2,13 @@
 
 import { useEffect, useRef, useState, type ImgHTMLAttributes } from "react";
 import { createPortal } from "react-dom";
+import { ResponsiveImage, getLargestSrc } from "@/components/responsive-image";
 
 type ZoomableImageProps = ImgHTMLAttributes<HTMLImageElement> & {
   /** クリック領域（<button>）のクラス。記事トップのように幅いっぱいに広げたいときに上書きする */
   triggerClassName?: string;
+  /** 画面の最初に見える画像（記事トップのサムネイル）。遅延読み込みをやめ、先に読ませる */
+  priority?: boolean;
 };
 
 /**
@@ -13,13 +16,21 @@ type ZoomableImageProps = ImgHTMLAttributes<HTMLImageElement> & {
  * 記事トップのサムネイルと、MDX本文中の `![alt](./x.png)`（`img` の差し替え）の両方で使う。
  * 拡大表示は <p> の中に置けない要素になるため、開いている間だけ document.body へポータルで描画する。
  * 閉じ方: 背景クリック / ×ボタン / Esc。開いている間は背景のスクロールを止める。
+ *
+ * 画像は軽いWebPを `srcset` で出し（ResponsiveImage）、拡大表示を開いたときだけ、
+ * いちばん大きいWebPを読む。元のPNG/JPGは、ここでは読まない。
  */
 export function ZoomableImage({
   className,
   alt,
   triggerClassName = "inline-block max-w-full align-top",
+  src,
+  priority,
+  sizes = "(min-width: 704px) 640px, 100vw", // 記事の本文の幅（最大640px）
   ...props
 }: ZoomableImageProps) {
+  // MDXの画像のsrcは文字列（型の上では Blob も入りうるので、文字列だけを使う）
+  const srcUrl = typeof src === "string" ? src : "";
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -53,7 +64,14 @@ export function ZoomableImage({
         aria-label={alt ? `${alt}（クリックで拡大）` : "画像を拡大"}
         className={`cursor-zoom-in ${triggerClassName}`}
       >
-        <img alt={alt ?? ""} className={className} {...props} />
+        <ResponsiveImage
+          src={srcUrl}
+          alt={alt ?? ""}
+          className={className}
+          sizes={sizes}
+          priority={priority}
+          {...props}
+        />
       </button>
       {open &&
         createPortal(
@@ -73,9 +91,11 @@ export function ZoomableImage({
             >
               ×
             </button>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={props.src}
+              src={getLargestSrc(srcUrl)}
               alt={alt ?? ""}
+              decoding="async"
               className="max-h-[92vh] max-w-[96vw] object-contain"
             />
           </div>,

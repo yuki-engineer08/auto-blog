@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { ResponsiveImage } from "@/components/responsive-image";
 import { formatLogDate } from "@/lib/posts";
 import { getRelativeDate, type RelativeDate } from "@/lib/relative-date";
 
@@ -33,8 +34,12 @@ export function PostCard({ post }: { post: PostCardItem }) {
     <Link href={`/blog/${post.slug}`} className="group block">
       <div className="relative aspect-video overflow-hidden rounded-sm border border-line bg-white">
         {post.thumbnail ? (
-          <img
+          <ResponsiveImage
             src={post.thumbnail.src}
+            width={post.thumbnail.width}
+            height={post.thumbnail.height}
+            // 1列（スマホ）= 画面幅、2列（640px〜）= 約40vw、3列（1280px〜）= 約25vw
+            sizes="(min-width: 1280px) 25vw, (min-width: 640px) 40vw, 100vw"
             alt={`${post.title} のサムネイル画像`}
             className="h-full w-full object-contain"
           />

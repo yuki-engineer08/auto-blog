@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ResponsiveImage } from "@/components/responsive-image";
 import { formatLogDate } from "@/lib/posts";
 
 /**
@@ -55,8 +56,12 @@ export function PostList({ posts, className = "mt-10" }: PostListProps) {
             </div>
             <div className="shrink-0">
               {post.thumbnail ? (
-                <img
+                <ResponsiveImage
                   src={post.thumbnail.src}
+                  width={post.thumbnail.width}
+                  height={post.thumbnail.height}
+                  // 64〜80pxの小さな表示なので、いちばん小さい400pxのWebPだけで足りる
+                  widths={[400]}
                   alt={`${post.title} のサムネイル画像`}
                   className="h-16 w-16 rounded-sm border border-line object-cover sm:h-20 sm:w-20"
                 />

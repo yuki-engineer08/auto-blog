@@ -5,6 +5,8 @@ import rehypePrettyCode from "rehype-pretty-code";
 import { remarkMermaid } from "./lib/remark-mermaid";
 import { remarkLinkCard } from "./lib/remark-link-card";
 import { remarkTermNote } from "./lib/remark-term-note";
+import { execFile } from "node:child_process";
+import { join } from "node:path";
 
 /**
  * 本文の平文テキストを取り出すスキーマ（クライアント側の検索インデックス用）。
@@ -63,6 +65,22 @@ export default defineConfig({
     clean: true,
   },
   collections: { posts },
+  // 画像を書き出したあとに、幅違いのWebPと `.velite/images.json` を作る（dev・buildの両方で動く）。
+  // sharpがveliteの中のsharpと衝突するため、別のプロセスで動かす（scripts/images/run.ts）
+  complete: () =>
+    new Promise<void>((resolve, reject) => {
+      const tsx = join(process.cwd(), "node_modules", "tsx", "dist", "cli.mjs");
+      execFile(
+        process.execPath,
+        [tsx, join("scripts", "images", "run.ts")],
+        { cwd: process.cwd() },
+        (error, stdout, stderr) => {
+          if (stdout.trim()) console.log(stdout.trim());
+          if (error) return reject(new Error(`画像の軽量化に失敗しました\n${stderr}`));
+          resolve();
+        },
+      );
+    }),
   mdx: {
     rehypePlugins: [
       rehypeSlug,

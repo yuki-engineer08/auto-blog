@@ -1,3 +1,4 @@
+import { ResponsiveImage } from "@/components/responsive-image";
 import { siteUrl } from "@/lib/site";
 
 type LinkCardProps = {
@@ -32,7 +33,13 @@ export function LinkCard({ url, title, description, image }: LinkCardProps) {
         </span>
       </span>
       {image && (
-        <img src={image} alt="" loading="lazy" className="w-1/3 shrink-0 object-cover" />
+        // 画像はOGPのもの。自サイトの記事なら軽いWebPに、外部のサイトならそのまま出す
+        <ResponsiveImage
+          src={image}
+          alt=""
+          widths={[400]}
+          className="w-1/3 shrink-0 object-cover"
+        />
       )}
     </a>
   );

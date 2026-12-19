@@ -84,6 +84,8 @@ export default async function BlogPostPage({ params }: Props) {
             height={post.thumbnail.height}
             alt={`${post.title} のサムネイル画像`}
             triggerClassName="mb-6 block w-full"
+            // 記事を開いて最初に見える画像なので、遅延させず先に読む
+            priority
             className="h-auto w-full rounded-sm border border-line"
           />
         )}

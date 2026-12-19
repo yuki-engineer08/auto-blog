@@ -62,3 +62,6 @@ infra/*.tfplan*
 
 # personal files (not published)
 /personal/
+
+# 画像の軽量版（scripts/images/make-webp.ts がビルド時に作る。手動アセットの横に出る）
+/public/images/*-*w.webp

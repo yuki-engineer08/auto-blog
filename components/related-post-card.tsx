@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ResponsiveImage } from "@/components/responsive-image";
 import { getPostBySlug } from "@/lib/posts";
 
 type RelatedPostCardProps = {
@@ -20,8 +21,12 @@ export function RelatedPostCard({ slug }: RelatedPostCardProps) {
     >
       <div className="shrink-0">
         {post.thumbnail ? (
-          <img
+          <ResponsiveImage
             src={post.thumbnail.src}
+            width={post.thumbnail.width}
+            height={post.thumbnail.height}
+            // 80〜96pxの小さな表示なので、いちばん小さい400pxのWebPだけで足りる
+            widths={[400]}
             alt={`${post.title} のサムネイル画像`}
             className="h-20 w-20 rounded-sm border border-line object-cover sm:h-24 sm:w-24"
           />
