@@ -33,7 +33,7 @@
 //   転送判定は、下のクリーンURL書き換え（.html 補完）より前に行う。
 //   REDIRECT_STATUS は動作確認中は 302、問題なければ 301 に切り替える。
 var CANONICAL_HOST = "blog.carexcode.com";
-var REDIRECT_STATUS = 302;
+var REDIRECT_STATUS = 301;
 
 function buildQuery(querystring) {
   var parts = [];
