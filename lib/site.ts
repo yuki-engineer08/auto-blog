@@ -15,7 +15,7 @@ export const ga4MeasurementId = "G-LDQ7JL615Z";
  * TODO(運営者): 実際のCloudFront公開ドメイン（またはカスタムドメイン）に差し替えること。
  *   例: "https://d111111abcdef8.cloudfront.net" や "https://blog.example.com"
  */
-export const siteUrl = "https://d3o7t81m8nyt3g.cloudfront.net";
+export const siteUrl = "https://blog.carexcode.com";
 
 /**
  * サイト共通のデフォルトOGP画像（/public からの絶対パス）。

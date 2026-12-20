@@ -26,9 +26,52 @@
 //   ルート "/" 以外の末尾スラッシュは取り除いてから通常の解決にかける。
 //
 // ランタイム: cloudfront-js-2.0（1.0でも動くよう ES5 構文に限定）
+//
+// ホスト正規化リダイレクト（独自ドメイン移行）:
+//   Host が blog.carexcode.com 以外（旧 d3o7….cloudfront.net、apex の carexcode.com）
+//   で来たアクセスは、パスとクエリを保ったまま https://blog.carexcode.com へ転送する。
+//   転送判定は、下のクリーンURL書き換え（.html 補完）より前に行う。
+//   REDIRECT_STATUS は動作確認中は 302、問題なければ 301 に切り替える。
+var CANONICAL_HOST = "blog.carexcode.com";
+var REDIRECT_STATUS = 302;
+
+function buildQuery(querystring) {
+  var parts = [];
+  for (var key in querystring) {
+    var entry = querystring[key];
+    if (entry.multiValue) {
+      for (var i = 0; i < entry.multiValue.length; i++) {
+        parts.push(key + "=" + entry.multiValue[i].value);
+      }
+    } else if (entry.value === "" || entry.value === undefined) {
+      parts.push(key);
+    } else {
+      parts.push(key + "=" + entry.value);
+    }
+  }
+  return parts.length ? "?" + parts.join("&") : "";
+}
+
 function handler(event) {
   var request = event.request;
   var uri = request.uri;
+
+  var hostHeader = request.headers.host;
+  var host = hostHeader ? hostHeader.value.toLowerCase() : CANONICAL_HOST;
+  if (host !== CANONICAL_HOST) {
+    return {
+      statusCode: REDIRECT_STATUS,
+      statusDescription: REDIRECT_STATUS === 301 ? "Moved Permanently" : "Found",
+      headers: {
+        location: {
+          value: "https://" + CANONICAL_HOST + uri + buildQuery(request.querystring),
+        },
+        "cache-control": {
+          value: REDIRECT_STATUS === 301 ? "max-age=3600" : "no-store",
+        },
+      },
+    };
+  }
 
   if (uri === "/") {
     request.uri = "/index.html";

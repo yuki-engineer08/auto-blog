@@ -7,7 +7,7 @@
 |---|---|---|
 | `QIITA_ACCESS_TOKEN` | Qiitaの個人アクセストークン | `xxxx...` |
 | `ZENN_REPO_PAT` | Zenn連携リポジトリへの書き込み権限を持つGitHub PAT | `ghp_xxxx...` |
-| `SITE_BASE_URL` | ブログのCloudFrontドメイン（転載リンク・画像URLに使用） | `https://xxxx.cloudfront.net` |
+| `SITE_BASE_URL` | ブログの公開ドメイン（転載リンク・画像URLに使用） | `https://blog.carexcode.com` |
 
 ### Variables（Settings > Secrets and variables > Actions > Variables）
 | 名前 | 説明 | 例 |
@@ -39,7 +39,7 @@ npm run crosspost:dry-run -- <before_sha> <after_sha>
 
 ## 要決定事項（確定後にこのファイルを更新してください）
 
-- [ ] `SITE_BASE_URL`: 実際のCloudFrontドメイン
+- [ ] `SITE_BASE_URL`: 公開ドメイン（https://blog.carexcode.com）
 - [ ] `ZENN_REPO`: 実際のZenn連携リポジトリ名
 - [ ] Zennのfrontmatter `emoji` と `type` のデフォルト値（現在: `📝` / `tech`）
 - [ ] エラー通知の追加チャンネル（Slack等）の要否
