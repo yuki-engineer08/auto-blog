@@ -28,8 +28,8 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { page } = await params;
-  const title = `記事一覧 ${page}ページ目 | journal`;
-  const description = "個人の技術ブログ journal の記事一覧。";
+  const title = `記事一覧 ${page}ページ目 | carexcode`;
+  const description = "個人の技術ブログ carexcode の記事一覧。";
   const url = `${siteUrl}/page/${page}`;
 
   return {

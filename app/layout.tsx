@@ -20,7 +20,7 @@ const plexMono = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "journal",
+  title: "carexcode",
   description: "個人の技術ブログ",
 };
 
@@ -42,7 +42,7 @@ export default function RootLayout({
         <header className="border-b border-line">
           <Link
             href="/"
-            aria-label="journal 記事一覧トップへ戻る"
+            aria-label="carexcode 記事一覧トップへ戻る"
             className="block border-b border-line"
           >
             {/* 画面の最初に見えるバナーなので、遅延させず先に読む */}
@@ -50,7 +50,7 @@ export default function RootLayout({
               priority
               sizes="100vw"
               src="/images/header.jpg"
-              alt="journalのバナー画像: CAREGIVER × ENGINEER — Blending Human Compassion with Technological Innovation"
+              alt="carexcodeのバナー画像: CAREGIVER × ENGINEER — Blending Human Compassion with Technological Innovation"
               className="h-24 w-full object-cover sm:h-32 md:h-40 2xl:h-[11vw] 2xl:max-h-72"
             />
           </Link>
@@ -59,7 +59,7 @@ export default function RootLayout({
               href="/"
               className="font-mono text-sm font-medium tracking-tight text-ink"
             >
-              journal
+              carexcode
             </Link>
             <Link
               href="/tags"

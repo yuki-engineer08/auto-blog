@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const category = getCategory(id);
   if (!category) return {};
 
-  const title = `${category.label}の記事 | journal`;
+  const title = `${category.label}の記事 | carexcode`;
   const description = category.description;
   const url = `${siteUrl}/category/${category.id}`;
 

@@ -3,8 +3,8 @@ import Link from "next/link";
 import { getAllTagsWithCount } from "@/lib/posts";
 import { defaultOgImage, siteUrl } from "@/lib/site";
 
-const title = "タグ一覧 | journal";
-const description = "個人の技術ブログ journal のタグ一覧。";
+const title = "タグ一覧 | carexcode";
+const description = "個人の技術ブログ carexcode のタグ一覧。";
 
 export const metadata: Metadata = {
   title,

@@ -19,7 +19,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { tag } = await params;
-  const title = `タグ「${tag}」の記事一覧 | journal`;
+  const title = `タグ「${tag}」の記事一覧 | carexcode`;
   const description = `タグ「${tag}」が付与された記事の一覧。`;
   const url = `${siteUrl}/tags/${tag}`;
 

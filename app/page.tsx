@@ -7,8 +7,8 @@ import { ProfileCard } from "@/components/profile-card";
 import { SearchBox } from "@/components/search-box";
 import { defaultOgImage, siteUrl } from "@/lib/site";
 
-const title = "記事一覧 | journal";
-const description = "個人の技術ブログ journal の記事一覧。";
+const title = "記事一覧 | carexcode";
+const description = "個人の技術ブログ carexcode の記事一覧。";
 
 export const metadata: Metadata = {
   title,
