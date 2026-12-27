@@ -136,3 +136,46 @@ body {
 .prose-ledger blockquote.term-note {
   --tw-prose-bullets: var(--color-ink-dim);
 }
+
+/* 本文の表。枠（.table-scroll）は components/mdx-content.tsx が付ける */
+.prose-ledger .table-scroll {
+  margin: 1.75rem 0;
+  overflow-x: auto;
+  border: 1px solid var(--color-line);
+  border-radius: 0.5rem;
+  background-color: #fff;
+}
+
+.prose-ledger .table-scroll table {
+  width: 100%;
+  margin: 0;
+}
+
+.prose-ledger .table-scroll :is(th, td) {
+  padding: 0.65rem 0.85rem;
+  vertical-align: middle;
+  border-right: 1px solid var(--color-line);
+  min-width: 6.5rem;
+}
+
+.prose-ledger .table-scroll :is(th, td):last-child {
+  border-right: 0;
+}
+
+.prose-ledger .table-scroll thead th {
+  background-color: color-mix(in srgb, var(--color-signal) 16%, white);
+  border-bottom: 2px solid var(--color-signal);
+  font-weight: 700;
+}
+
+.prose-ledger .table-scroll tbody tr:nth-child(even) {
+  background-color: color-mix(in srgb, var(--color-signal) 6%, white);
+}
+
+.prose-ledger .table-scroll tbody tr:last-child {
+  border-bottom: 0;
+}
+
+.prose-ledger .table-scroll tbody td:first-child {
+  font-weight: 700;
+}
