@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - main
+  # 予約投稿: 毎朝作り直して、日付が来た記事を出す（21:23 UTC = 日本時間 6:23）
+  schedule:
+    - cron: "23 21 * * *"
   # サムネ生成ワークフローから（GITHUB_TOKEN の push は他ワークフローを起動しないため）明示的に起動する
   workflow_dispatch:
 

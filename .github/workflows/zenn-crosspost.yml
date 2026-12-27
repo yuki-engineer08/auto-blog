@@ -6,9 +6,17 @@ on:
       - main
     paths:
       - 'content/blog/**/*.mdx'
+  # 予約投稿: 毎朝の自動デプロイが終わった後に、その日公開になった記事を転載する
+  workflow_run:
+    workflows: ['Deploy to S3 and CloudFront']
+    types: [completed]
 
 jobs:
   zenn-crosspost:
+    # workflow_run では、毎朝の定期デプロイが成功したときだけ動かす
+    if: >-
+      github.event_name == 'push' ||
+      (github.event.workflow_run.event == 'schedule' && github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -31,6 +39,7 @@ jobs:
       - name: Run Zenn crosspost
         run: npm run crosspost:zenn
         env:
+          CROSSPOST_MODE: ${{ github.event_name == 'workflow_run' && 'scheduled' || '' }}
           ZENN_REPO_PAT: ${{ secrets.ZENN_REPO_PAT }}
           ZENN_REPO: ${{ vars.ZENN_REPO }}
           SITE_BASE_URL: ${{ secrets.SITE_BASE_URL }}

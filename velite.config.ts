@@ -5,6 +5,7 @@ import rehypePrettyCode from "rehype-pretty-code";
 import { remarkMermaid } from "./lib/remark-mermaid";
 import { remarkLinkCard } from "./lib/remark-link-card";
 import { remarkTermNote } from "./lib/remark-term-note";
+import { isScheduled } from "./lib/schedule";
 import { execFile } from "node:child_process";
 import { join } from "node:path";
 
@@ -46,6 +47,8 @@ const posts = defineCollection({
     .transform((data) => {
       // published: false の記事はビルド出力から除外する
       if (!data.published) return null;
+      // 予約投稿: 日付が日本時間の今日より先の記事も除外する（SHOW_SCHEDULED=1 は手元の確認用）
+      if (isScheduled(data.date) && process.env.SHOW_SCHEDULED !== "1") return null;
       // slugは `blog/{YYYY-MM-DD-slug}` の形なので、先頭の `blog/` を取り除く
       return {
         ...data,

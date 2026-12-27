@@ -1,13 +1,49 @@
-import { execSync } from "child_process";
+import { execFileSync, execSync } from "child_process";
 import * as fs from "fs";
 import * as path from "path";
 import matter from "gray-matter";
+import { isScheduled, todayInJapan } from "../../lib/schedule";
+
+/**
+ * 予約投稿のうち、今日（日本時間）公開になった記事を返す。
+ * 「今日より前にコミットされ、date が今日」の記事だけを選ぶ（当日にpushした記事は、pushの時点で転載済み）。
+ * Qiita IDの書き戻し（[skip ci]）は、記事の更新として数えない。
+ */
+export function detectDueToday(
+  repoRoot: string = path.resolve(__dirname, "../.."),
+  now: Date = new Date()
+): string[] {
+  const today = todayInJapan(now);
+  const blogDir = path.join(repoRoot, "content/blog");
+
+  return fs
+    .readdirSync(blogDir)
+    .map((slug) => `content/blog/${slug}/index.mdx`)
+    .filter((file) => {
+      const fullPath = path.join(repoRoot, file);
+      if (!fs.existsSync(fullPath)) return false;
+
+      const { data } = matter(fs.readFileSync(fullPath, "utf-8"));
+      const date = data.date instanceof Date ? data.date.toISOString() : String(data.date);
+      if (data.published !== true || date.slice(0, 10) !== today) return false;
+
+      const committedAt = execFileSync(
+        "git",
+        ["log", "-1", "--format=%cI", "--fixed-strings", "--invert-grep", "--grep=[skip ci]", "--", file],
+        { cwd: repoRoot, encoding: "utf-8" }
+      ).trim();
+      return committedAt !== "" && todayInJapan(new Date(committedAt)) < today;
+    });
+}
 
 /**
  * Returns the list of changed MDX article paths that are published.
  * Paths are relative to the repository root (e.g., "content/blog/2025-01-01-slug/index.mdx").
  */
 export function detectChanges(before?: string, after?: string): string[] {
+  // 毎朝の自動デプロイの後に動くときは、差分ではなく「今日公開になった予約記事」を対象にする
+  if (process.env.CROSSPOST_MODE === "scheduled") return detectDueToday();
+
   let diffRange: string;
 
   if (before && after) {
@@ -54,7 +90,8 @@ export function detectChanges(before?: string, after?: string): string[] {
     try {
       const raw = fs.readFileSync(fullPath, "utf-8");
       const { data } = matter(raw);
-      return data.published === true;
+      // 予約中（日付が先）の記事は、ブログに出る前に転載しない
+      return data.published === true && !isScheduled(data.date);
     } catch {
       return false;
     }
